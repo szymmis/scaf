@@ -63,6 +63,16 @@ export class Config {
     return null;
   }
 
+  getLastTaskLanguage(year: number): string | null {
+    const yearConfig = this._config[year];
+    if (!yearConfig || !yearConfig.tasks) return null;
+
+    const taskDays = Object.keys(yearConfig.tasks).sort((a, b) => parseInt(b) - parseInt(a));
+    if (taskDays.length === 0) return null;
+
+    return yearConfig.tasks[taskDays[0]].lang;
+  }
+
   setTask(task: Task) {
     if (!this._config[task.year])
       this._config[task.year] = { tasks: {}, dirname: String(task.year) };

@@ -36,7 +36,7 @@ program
 program
   .command("init")
   .addArgument(TASK_NUMBER_ARG)
-  .option("-l, --lang <template>", "Template language to use", "go")
+  .option("-l, --lang <template>", "Template language to use")
   .option("--open", "Open task in browser", false)
   .description("init task directory using given template language")
   .action(init);

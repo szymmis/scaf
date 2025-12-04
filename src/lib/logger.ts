@@ -13,7 +13,7 @@ export class Logger {
     console.log(`${Colors.green(msg)}`);
   }
 
-  static panic(msg: string, hint?: string) {
+  static panic(msg: string, hint?: string): never {
     console.log(
       `${Colors.paint(Colors.Red, "err: " + msg)}\n${
         hint ? `${Colors.paint(Colors.Gray, "Hint:")} ${hint}` : ""

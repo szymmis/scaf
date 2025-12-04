@@ -1,0 +1,7 @@
+[2025]
+dirname = "2025"
+
+[2025.tasks]
+[2025.tasks.04]
+lang = "python"
+dirname = "04"

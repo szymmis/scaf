@@ -8,21 +8,36 @@ import { Task } from "../../lib/task";
 import path from "path";
 import { Logger } from "../../lib/logger";
 import { TaskAlreadyExistsError } from "../../lib/errors";
+import { Colors } from "../../lib/colors";
 
 export default async function init(
   t: {
     day: number;
     year: number;
   },
-  options: { lang: string; open: boolean }
+  options: { lang?: string; open: boolean }
 ) {
   const config = ConfigParser.parse();
+
+  let lang = options.lang ?? config.getLastTaskLanguage(t.year);
+
+  if (!lang) {
+    Logger.panic(
+      "No template language specified",
+      `This is the first task in ${
+        t.year
+      }, so the language cannot be infered. Use ${Colors.yellow(
+        "-l, --lang <template>"
+      )} option to specify a template language.`
+    );
+    return;
+  }
 
   try {
     const task = new Task(
       t.day,
       t.year,
-      options.lang,
+      lang,
       path.join(
         config.getRoot(),
         String(t.year),
