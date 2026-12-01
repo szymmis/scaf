@@ -56,12 +56,14 @@ program
 program
   .command("run")
   .addArgument(TASK_ARG)
+  .option("-w, --watch", "rerun task on source files changes", false)
   .description("invoke run command for the task template")
   .action(parseTask(run));
 
 program
   .command("test")
   .addArgument(TASK_ARG)
+  .option("-w, --watch", "rerun tests on source and test files changes", false)
   .description("run tests for the task")
   .action(parseTask(test));
 

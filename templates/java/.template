@@ -1,3 +1,7 @@
 run = "gradle -q run"
 test = "gradle -q test --rerun"
 ignored-paths = ["build/", ".gradle/"]
+
+[watch-paths]
+run = ["src/main"]
+test = ["src/main", "src/test"]

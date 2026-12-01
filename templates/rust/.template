@@ -1,2 +1,6 @@
 run = "cargo run"
 test = "cargo test"
+
+[watch-paths]
+run = ["src/main.rs"]
+test = ["src/main.rs"]

@@ -1,2 +1,6 @@
 run = "python main.py"
 test = "python -m unittest"
+
+[watch-paths]
+run = ["main.py"]
+test = ["main.py", "test_main.py"]

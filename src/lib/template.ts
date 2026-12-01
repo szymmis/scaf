@@ -8,26 +8,22 @@ import { z } from "zod";
 const TemplateConfigSchema = z.object({
   run: z.string(),
   test: z.string(),
+  "watch-paths": z.object({
+    run: z.array(z.string()),
+    test: z.array(z.string()),
+  }),
   "ignored-paths": z.array(z.string()).optional(),
 });
 
 export class Template {
-  lang: string;
-  runCommand: string;
-  testCommand: string;
-  private ignoredPaths?: string[];
-
   private constructor(
-    lang: string,
-    runCommand: string,
-    testCommand: string,
-    ignoredPaths?: string[]
-  ) {
-    this.lang = lang;
-    this.runCommand = runCommand;
-    this.testCommand = testCommand;
-    this.ignoredPaths = ignoredPaths;
-  }
+    public lang: string,
+    public runCommand: string,
+    public testCommand: string,
+    public runWatchPaths: string[],
+    public testWatchPaths: string[],
+    private ignoredPaths?: string[]
+  ) {}
 
   static fromLangString(lang: string): Template {
     try {
@@ -40,6 +36,8 @@ export class Template {
         lang,
         config.run,
         config.test,
+        config["watch-paths"].run,
+        config["watch-paths"].test,
         config["ignored-paths"]
       );
     } catch (e) {
