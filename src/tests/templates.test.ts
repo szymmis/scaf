@@ -65,7 +65,7 @@ describe.each(await fs.readdir(path.join(__dirname, "../../templates")))(
         if (path.extname(file)) {
           expect(
             await fs.readFile(path.join(cwd, "2021/01", file), "utf-8")
-          ).not.toContain("//**scaf**|");
+          ).not.toContain("**scaf**");
         }
       }
     });
