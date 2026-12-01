@@ -14,7 +14,7 @@ import open from "./commands/open";
 
 program
   .command("login")
-  .description("setup token to authorize into the AoC account")
+  .description("Setup token to authorize into the AoC account")
   .action(login);
 
 const TASK_NUMBER_ARG = new Argument(
@@ -30,15 +30,15 @@ const TASK_NUMBER_ARG = new Argument(
 program
   .command("open")
   .addArgument(TASK_NUMBER_ARG)
-  .description("open task description in your default browser")
+  .description("Open task description in your default browser")
   .action(open);
 
 program
   .command("init")
   .addArgument(TASK_NUMBER_ARG)
-  .option("-l, --lang <template>", "Template language to use")
-  .option("--open", "Open task in browser", false)
-  .description("init task directory using given template language")
+  .option("-l, --lang <template>", "template language to use")
+  .option("--open", "open task in browser", false)
+  .description("Init task directory using given template language")
   .action(init);
 
 const TASK_ARG = new Argument(
@@ -49,22 +49,22 @@ const TASK_ARG = new Argument(
 program
   .command("advance")
   .addArgument(TASK_ARG)
-  .option("--open", "Open task in browser", false)
-  .description("advance task to second part if first part is submitted")
+  .option("--open", "open task in browser", false)
+  .description("Advance task to second part if first part is submitted")
   .action(parseTask(advance));
 
 program
   .command("run")
   .addArgument(TASK_ARG)
   .option("-w, --watch", "rerun task on source files changes", false)
-  .description("invoke run command for the task template")
+  .description("Invoke run command for the task template")
   .action(parseTask(run));
 
 program
   .command("test")
   .addArgument(TASK_ARG)
   .option("-w, --watch", "rerun tests on source and test files changes", false)
-  .description("run tests for the task")
+  .description("Run tests for the task")
   .action(parseTask(test));
 
 try {
