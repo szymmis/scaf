@@ -1,2 +1,2 @@
 run = "gradle -q run"
-test = "gradle -q test"
+test = "gradle -q test --rerun"
