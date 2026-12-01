@@ -1,7 +1,7 @@
 {
   "name": "@szymmis/scaf",
   "description": "A simple tool for scaffolding Advent of Code tasks",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "author": "szymmis",
   "repository": "https://github.com/szymmis/scaf",
   "private": false,
