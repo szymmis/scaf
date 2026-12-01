@@ -1,2 +1,3 @@
 run = "gradle -q run"
 test = "gradle -q test"
+ignored-paths = ["build/", ".gradle/"]

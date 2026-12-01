@@ -6,6 +6,7 @@ import init from "../bin/commands/init";
 import advance from "../bin/commands/advance";
 import { Cache } from "../lib/cache";
 import { Parsers } from "../bin/parsers";
+import { Template } from "../lib/template";
 
 describe.each(await fs.readdir(path.join(__dirname, "../../templates")))(
   "Test '%s' template",
@@ -30,7 +31,12 @@ describe.each(await fs.readdir(path.join(__dirname, "../../templates")))(
         ".gitignore",
         "input.txt",
         ...(await fs.readdir(`templates/${lang}`)).filter(
-          (f) => f !== "_gitignore" && f !== ".template"
+          (f) =>
+            f !== "_gitignore" &&
+            f !== ".template" &&
+            Template.fromLangString(lang)
+              .getIgnoredPaths()
+              .every((entry) => path.basename(f) !== path.basename(entry))
         ),
       ];
 

@@ -6,6 +6,7 @@ import { Task } from "./task";
 import { Config, ConfigParser } from "./config";
 import { Logger } from "./logger";
 import { MissingTaskError, TaskAlreadyExistsError } from "./errors";
+import { Template } from "./template";
 
 type Patches = Record<string, string | number>;
 
@@ -69,10 +70,12 @@ export class Scaffolder {
     }
   }
 
-  private static async getPatchableFiles(dirname: string) {
+  private static async getPatchableFiles(dirname: string, template: Template) {
     const filenames = await fs.readdir(dirname, { recursive: true });
+
     const ignoredFiles = [
       ...(await this.getGitIgnoreEntries(dirname)),
+      ...template.getIgnoredPaths(),
       ".template",
     ];
 
@@ -96,7 +99,10 @@ export class Scaffolder {
 
     await fs.mkdir(dirname, { recursive: true });
 
-    for (const filename of await this.getPatchableFiles(templatePath)) {
+    for (const filename of await this.getPatchableFiles(
+      templatePath,
+      Template.fromLangString(template)
+    )) {
       const source = path.join(templatePath, filename);
       const destination = path.join(
         dirname,
@@ -145,7 +151,10 @@ export class Scaffolder {
       answers[1]
     );
 
-    for (const filename of await this.getPatchableFiles(dirname)) {
+    for (const filename of await this.getPatchableFiles(
+      dirname,
+      task.template
+    )) {
       const source = path.join(dirname, filename);
       await this.applyPatchesToFile(source, patches);
       await this.removeCommentsFromFile(source);

@@ -3,26 +3,45 @@ import path from "path";
 import toml from "smol-toml";
 import { TEMPLATE_DIR } from "./scaffolder";
 import { Logger } from "./logger";
+import { z } from "zod";
+
+const TemplateConfigSchema = z.object({
+  run: z.string(),
+  test: z.string(),
+  "ignored-paths": z.array(z.string()).optional(),
+});
 
 export class Template {
   lang: string;
   runCommand: string;
   testCommand: string;
+  private ignoredPaths?: string[];
 
-  constructor(lang: string, runCommand: string, testCommand: string) {
+  private constructor(
+    lang: string,
+    runCommand: string,
+    testCommand: string,
+    ignoredPaths?: string[]
+  ) {
     this.lang = lang;
     this.runCommand = runCommand;
     this.testCommand = testCommand;
+    this.ignoredPaths = ignoredPaths;
   }
 
-  static fromString(lang: string): Template {
+  static fromLangString(lang: string): Template {
     try {
       const data = fs.readFileSync(
         path.join(TEMPLATE_DIR, lang, ".template"),
         "utf8"
       );
-      const config = toml.parse(data) as { run: string; test: string };
-      return new Template(lang, config.run, config.test);
+      const config = TemplateConfigSchema.parse(toml.parse(data));
+      return new Template(
+        lang,
+        config.run,
+        config.test,
+        config["ignored-paths"]
+      );
     } catch (e) {
       if (e instanceof Error) {
         if (e.message.includes("No such file or directory")) {
@@ -34,5 +53,9 @@ export class Template {
       }
       throw e;
     }
+  }
+
+  public getIgnoredPaths() {
+    return this.ignoredPaths ?? [];
   }
 }
