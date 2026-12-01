@@ -1,4 +1,5 @@
 import fs from "fs/promises";
+import { Template } from "../src/lib/template";
 
 await fs.rm("dist", { recursive: true, force: true });
 
@@ -24,4 +25,11 @@ await fs.writeFile(
   "utf-8"
 );
 
-await fs.cp("templates", "dist/templates", { recursive: true });
+for (const lang of await fs.readdir("templates")) {
+  const template = Template.fromLangString(lang);
+
+  await fs.cp(`templates/${lang}`, `dist/templates/${lang}`, {
+    recursive: true,
+    filter: (source) => template.isFileNotInIgnoredPaths(source),
+  });
+}

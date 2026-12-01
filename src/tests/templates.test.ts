@@ -34,9 +34,7 @@ describe.each(await fs.readdir(path.join(__dirname, "../../templates")))(
           (f) =>
             f !== "_gitignore" &&
             f !== ".template" &&
-            Template.fromLangString(lang)
-              .getIgnoredPaths()
-              .every((entry) => path.basename(f) !== path.basename(entry))
+            Template.fromLangString(lang).isFileNotInIgnoredPaths(f)
         ),
       ];
 

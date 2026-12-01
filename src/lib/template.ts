@@ -58,4 +58,10 @@ export class Template {
   public getIgnoredPaths() {
     return this.ignoredPaths ?? [];
   }
+
+  public isFileNotInIgnoredPaths(filename: string) {
+    return !this.getIgnoredPaths().some(
+      (entry) => path.basename(filename) === path.basename(entry)
+    );
+  }
 }
