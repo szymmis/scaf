@@ -6,16 +6,16 @@ import java.util.List;
 
 public class MainTest {
     @Test
-    public void partOneTest() {
+    public void testPartOne() {
         String input = """
-                {{INPUT_1}}""";
-        assertEquals(Main.partOne(new ArrayList<>(List.of(input.split("\n")))), {{ANSWER_1}});
+{{INPUT_1}}""";
+        assertEquals({{ANSWER_1}}, Main.partOne(new ArrayList<>(List.of(input.split("\n")))));
     }
 
-    @Test
-    public void partTwoTest() {
-        //**scaf**|String input = """
-        //**scaf**|        {{INPUT_2}}""";
-        //**scaf**|assertEquals(Main.partOne(List.of(input.split("\n"))), {{ANSWER_2}});
-    }
+//**scaf**|    @Test
+//**scaf**|    public void testPartTwo() {
+//**scaf**|        String input = """
+//**scaf**|{{INPUT_2}}""";
+//**scaf**|        assertEquals({{ANSWER_2}}, Main.partTwo(new ArrayList<>(List.of(input.split("\n")))));
+//**scaf**|    }
 }
