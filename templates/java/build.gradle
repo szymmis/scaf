@@ -29,4 +29,5 @@ testlogger {
     theme 'mocha'
     showStackTraces false
     logLevel 'quiet'
+    showStandardStreams true
 }
