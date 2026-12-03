@@ -42,9 +42,10 @@ export class Scaffolder {
   private static async removeCommentsFromFile(filepath: string) {
     await fs.writeFile(
       filepath,
-      (await fs.readFile(filepath, "utf8"))
-        .replaceAll("//**scaf**|", "")
-        .replaceAll("#**scaf**|", ""),
+      (await fs.readFile(filepath, "utf8")).replaceAll(
+        /(\/\/|#)\s*\*\*scaf\*\*\s*\|/g,
+        ""
+      ),
       "utf8"
     );
   }
