@@ -50,18 +50,38 @@ scaf advance <year/day>
 
 This command generates the necessary files or updates your workspace to prepare for solving part two.
 
-## Development
+## 🛠️ Development
 
-Use Node.js 24.11 or later in the 24.x line and install dependencies with `npm ci`.
-Run `npm run dev -- --help` to start the CLI in watch mode.
+Run the CLI in watch mode and pass `scaf` arguments after `--`:
 
-- `npm run fmt` formats the project and sorts imports.
-- `npm run check` checks formatting, lint rules, and TypeScript types.
-- `npm test` exercises scaffolding and advancement for every language template.
-- `npm run build` builds the CLI into `dist/index.js`.
-- `npm pack` runs the checks, tests, and build before packaging the CLI and templates.
+```bash
+npm run dev -- --help
+```
 
-Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once per clone to skip the formatting commit in `git blame`.
+To use your local `scaf` from any directory, build and link it once from the repo:
+
+```bash
+npm run build
+npm link
+```
+
+Rebuild after editing `src/`. Template changes take effect immediately.
+
+## 🚚 Releasing
+
+To bump the version, run the `bump-version` script with `major`, `minor`, or `patch` as an argument.
+
+```bash
+npm run bump-version -- patch
+```
+
+To publish the new version to npm, run:
+
+```bash
+npm publish
+```
+
+To inspect the package before publishing, run `npm pack` first.
 
 ## ⚖️ License
 
