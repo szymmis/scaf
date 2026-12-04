@@ -1,6 +1,7 @@
 import chokidar from "chokidar";
-import { Logger } from "./logger";
 import { green, yellow } from "colorette";
+
+import { Logger } from "./logger";
 
 export class Watcher {
   public static watch(paths: string[], cwd: string, fn: () => void) {

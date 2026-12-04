@@ -1,7 +1,8 @@
 import { createInterface } from "readline";
 
-import { TokenManager } from "../../lib/token";
 import { green, red } from "colorette";
+
+import { TokenManager } from "../../lib/token";
 
 export default async function login() {
   const token = await TokenManager.getToken();

@@ -1,4 +1,5 @@
 import { yellow } from "colorette";
+
 import { Logger } from "./logger";
 import { TokenManager } from "./token";
 

@@ -1,4 +1,5 @@
 import { yellow } from "colorette";
+
 import { ConfigParser } from "../lib/config";
 import { MissingTaskError, NoTaskInCwdError } from "../lib/errors";
 import { Logger } from "../lib/logger";

@@ -1,7 +1,9 @@
-import path from "path";
 import fs from "fs";
+import path from "path";
+
 import toml from "smol-toml";
 import { z } from "zod";
+
 import { Task } from "./task";
 
 const ConfigTaskSchema = z.object({
@@ -67,7 +69,9 @@ export class Config {
     const yearConfig = this._config[year];
     if (!yearConfig || !yearConfig.tasks) return null;
 
-    const taskDays = Object.keys(yearConfig.tasks).sort((a, b) => parseInt(b) - parseInt(a));
+    const taskDays = Object.keys(yearConfig.tasks).sort(
+      (a, b) => parseInt(b) - parseInt(a)
+    );
     if (taskDays.length === 0) return null;
 
     return yearConfig.tasks[taskDays[0]].lang;

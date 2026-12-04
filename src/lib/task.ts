@@ -1,4 +1,5 @@
 import path from "path";
+
 import { Template } from "./template";
 
 export class Task {

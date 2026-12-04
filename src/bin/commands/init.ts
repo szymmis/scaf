@@ -1,14 +1,16 @@
+import path from "path";
+
+import { yellow } from "colorette";
 import open from "open";
+
 import { Api, HttpError } from "../../lib/api";
 import { Cache } from "../../lib/cache";
+import { ConfigParser } from "../../lib/config";
+import { TaskAlreadyExistsError } from "../../lib/errors";
+import { Logger } from "../../lib/logger";
 import { Parser } from "../../lib/parser";
 import { Scaffolder } from "../../lib/scaffolder";
-import { ConfigParser } from "../../lib/config";
 import { Task } from "../../lib/task";
-import path from "path";
-import { Logger } from "../../lib/logger";
-import { TaskAlreadyExistsError } from "../../lib/errors";
-import { yellow } from "colorette";
 
 export default async function init(
   t: {

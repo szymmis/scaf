@@ -1,9 +1,11 @@
 import fs from "fs";
 import path from "path";
+
 import toml from "smol-toml";
-import { TEMPLATE_DIR } from "./scaffolder";
-import { Logger } from "./logger";
 import { z } from "zod";
+
+import { Logger } from "./logger";
+import { TEMPLATE_DIR } from "./scaffolder";
 
 const TemplateConfigSchema = z.object({
   run: z.string(),

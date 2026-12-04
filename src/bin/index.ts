@@ -1,17 +1,17 @@
 #!/usr/bin/env node
+import { yellow } from "colorette";
 import { program, Argument } from "commander";
 
 import { version } from "../../package.json";
-import init from "./commands/init";
-import advance from "./commands/advance";
-import { Parsers } from "./parsers";
-import run from "./commands/run";
-import test from "./commands/test";
-import login from "./commands/login";
 import { MissingTaskError, NoTaskInCwdError } from "../lib/errors";
 import { Logger } from "../lib/logger";
+import advance from "./commands/advance";
+import init from "./commands/init";
+import login from "./commands/login";
 import open from "./commands/open";
-import { yellow } from "colorette";
+import run from "./commands/run";
+import test from "./commands/test";
+import { Parsers } from "./parsers";
 
 program
   .command("login")

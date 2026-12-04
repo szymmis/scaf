@@ -1,12 +1,13 @@
-import { fileURLToPath } from "node:url";
-import fs from "fs/promises";
 import fsSync from "fs";
+import fs from "fs/promises";
+import { fileURLToPath } from "node:url";
 import path from "path";
+
 import { Cache } from "./cache";
-import { Task } from "./task";
 import { Config, ConfigParser } from "./config";
-import { Logger } from "./logger";
 import { MissingTaskError, TaskAlreadyExistsError } from "./errors";
+import { Logger } from "./logger";
+import { Task } from "./task";
 import { Template } from "./template";
 
 type Patches = Record<string, string | number>;

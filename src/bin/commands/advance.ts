@@ -1,9 +1,10 @@
 import open from "open";
+
 import { Api } from "../../lib/api";
 import { Cache } from "../../lib/cache";
+import { Logger } from "../../lib/logger";
 import { Parser } from "../../lib/parser";
 import { Scaffolder } from "../../lib/scaffolder";
-import { Logger } from "../../lib/logger";
 import { Task } from "../../lib/task";
 
 export default async function advance(task: Task, options: { open: boolean }) {

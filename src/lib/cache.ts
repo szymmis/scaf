@@ -1,10 +1,11 @@
 import fs from "fs";
 import path from "path";
-import { Formatter } from "./formatter";
+
 import { Api } from "./api";
-import { Task } from "./task";
 import { ConfigParser } from "./config";
+import { Formatter } from "./formatter";
 import { Logger } from "./logger";
+import { Task } from "./task";
 
 export class Cache {
   private static getCacheDirPath() {
