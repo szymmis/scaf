@@ -3,15 +3,12 @@ import path from "path";
 import { Formatter } from "./formatter";
 import { Api } from "./api";
 import { Task } from "./task";
-import { Config, ConfigParser } from "./config";
+import { ConfigParser } from "./config";
 import { Logger } from "./logger";
 
 export class Cache {
-  private static config: Config | undefined;
-
   private static getCacheDirPath() {
-    if (!this.config) this.config = ConfigParser.parse();
-    return path.join(this.config.getRoot(), ".cache");
+    return path.join(ConfigParser.parse().getRoot(), ".cache");
   }
 
   private static exists(fileName: string): boolean {

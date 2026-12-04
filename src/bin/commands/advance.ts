@@ -22,7 +22,7 @@ export default async function advance(task: Task, options: { open: boolean }) {
   await Scaffolder.advanceTask(task, examples, answers);
 
   if (options.open) {
-    open(Api.getTaskURL(task.year, task.day));
+    await open(Api.getTaskURL(task.year, task.day));
   }
 
   Logger.success(`Task ${task.day}/${task.year} advanced successfully.`);

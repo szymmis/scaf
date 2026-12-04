@@ -1,24 +1,43 @@
 {
   "name": "@szymmis/scaf",
-  "description": "A simple tool for scaffolding Advent of Code tasks",
   "version": "0.12.3",
+  "private": false,
+  "description": "A simple tool for scaffolding Advent of Code tasks",
+  "keywords": [
+    "advent",
+    "advent of code",
+    "aoc",
+    "cli",
+    "code",
+    "of",
+    "scaffolding"
+  ],
+  "license": "MIT",
   "author": "szymmis",
   "repository": "https://github.com/szymmis/scaf",
-  "private": false,
-  "license": "MIT",
-  "module": "index.ts",
-  "type": "module",
   "bin": {
     "scaf": "./dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "templates",
+    "!templates/**/build",
+    "!templates/**/.gradle"
   ],
+  "type": "module",
+  "imports": {
+    "#templates": "./templates"
+  },
   "scripts": {
-    "dev": "bun --watch src/bin/index.ts",
-    "build": "bun scripts/build.ts",
-    "test": "bun vitest run src",
-    "pack": "bun run test && bun run build && npm pack"
+    "dev": "vpx --watch --env-file-if-exists=.env src/bin/index.ts",
+    "build": "vp pack",
+    "fmt": "vp fmt",
+    "lint": "vp lint",
+    "typecheck": "tsc --noEmit",
+    "check": "vp check --deny-warnings",
+    "test": "vp test run",
+    "prepack": "npm run check && npm test && npm run build",
+    "pack": "npm pack"
   },
   "dependencies": {
     "cheerio": "^1.0.0-rc.12",
@@ -27,23 +46,15 @@
     "commander": "^12.1.0",
     "open": "^9.1.0",
     "smol-toml": "^1.3.1",
-    "vitest": "^2.1.8",
     "zod": "^3.23.8"
   },
   "devDependencies": {
     "@types/node": "^22.10.1",
-    "bun-types": "latest"
+    "typescript": "^5.9.3",
+    "vite-plus": "1.9.0"
   },
-  "peerDependencies": {
-    "typescript": "^5.0.0"
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
-  "keywords": [
-    "advent of code",
-    "advent",
-    "of",
-    "code",
-    "aoc",
-    "scaffolding",
-    "cli"
-  ]
+  "packageManager": "npm@11.19.0"
 }

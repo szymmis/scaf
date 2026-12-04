@@ -54,7 +54,7 @@ export default async function init(
 
     if (options.open) {
       Logger.log(`Opening task ${t.day}/${t.year} in browser...`);
-      open(Api.getTaskURL(task.year, task.day));
+      await open(Api.getTaskURL(task.year, task.day));
     }
 
     Logger.success(`Task ${t.day}/${t.year} initialized successfully.`);

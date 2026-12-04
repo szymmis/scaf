@@ -50,6 +50,17 @@ scaf advance <year/day>
 
 This command generates the necessary files or updates your workspace to prepare for solving part two.
 
+## Development
+
+Use Node.js 24.11 or later in the 24.x line and install dependencies with `npm ci`.
+Run `npm run dev -- --help` to start the CLI in watch mode.
+
+- `npm run fmt` formats the project and sorts imports.
+- `npm run check` checks formatting, lint rules, and TypeScript types.
+- `npm test` exercises scaffolding and advancement for every language template.
+- `npm run build` builds the CLI into `dist/index.js`.
+- `npm pack` runs the checks, tests, and build before packaging the CLI and templates.
+
 ## ⚖️ License
 
 [MIT](./LICENSE)

@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import fs from "fs/promises";
 import fsSync from "fs";
 import path from "path";
@@ -10,7 +11,7 @@ import { Template } from "./template";
 
 type Patches = Record<string, string | number>;
 
-export const TEMPLATE_DIR = path.join(import.meta.dirname, "../../templates");
+export const TEMPLATE_DIR = fileURLToPath(import.meta.resolve("#templates"));
 
 export class Scaffolder {
   private static getPatches(
@@ -141,7 +142,7 @@ export class Scaffolder {
   ) {
     const dirname = task.getPath();
 
-    if (!this.directoryExists(dirname)) {
+    if (!(await this.directoryExists(dirname))) {
       throw new MissingTaskError(task.day, task.year);
     }
 
