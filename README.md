@@ -52,20 +52,13 @@ This command generates the necessary files or updates your workspace to prepare 
 
 ## 🛠️ Development
 
-Run the CLI in watch mode and pass `scaf` arguments after `--`:
+Run this command to build and link your local version of `scaf`:
 
 ```bash
-npm run dev -- --help
+npm run dev
 ```
 
-To use your local `scaf` from any directory, build and link it once from the repo:
-
-```bash
-npm run build
-npm link
-```
-
-Rebuild after editing `src/`. Template changes take effect immediately.
+The CLI rebuilds as you edit, so the next time you run `scaf` it uses your latest changes.
 
 ## 🚚 Releasing
 

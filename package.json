@@ -29,7 +29,7 @@
     "#templates": "./templates"
   },
   "scripts": {
-    "dev": "vpx --watch --env-file-if-exists=.env src/bin/index.ts",
+    "dev": "vp pack --watch",
     "build": "vp pack",
     "fmt": "vp fmt",
     "lint": "vp lint",
@@ -38,7 +38,8 @@
     "test": "vp test run",
     "prepack": "npm run check && npm test && npm run build",
     "package": "npm pack",
-    "bump-version": "sh scripts/bump-version.sh"
+    "bump-version": "sh scripts/bump-version.sh",
+    "predev": "npm run build > /dev/null && npm link"
   },
   "dependencies": {
     "cheerio": "^1.0.0-rc.12",
