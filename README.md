@@ -61,6 +61,8 @@ Run `npm run dev -- --help` to start the CLI in watch mode.
 - `npm run build` builds the CLI into `dist/index.js`.
 - `npm pack` runs the checks, tests, and build before packaging the CLI and templates.
 
+Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once per clone to skip the formatting commit in `git blame`.
+
 ## ⚖️ License
 
 [MIT](./LICENSE)
