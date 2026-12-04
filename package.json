@@ -37,7 +37,8 @@
     "check": "vp check --deny-warnings",
     "test": "vp test run",
     "prepack": "npm run check && npm test && npm run build",
-    "package": "npm pack"
+    "package": "npm pack",
+    "bump-version": "sh scripts/bump-version.sh"
   },
   "dependencies": {
     "cheerio": "^1.0.0-rc.12",
