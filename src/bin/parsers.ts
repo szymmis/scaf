@@ -1,4 +1,4 @@
-import { Colors } from "../lib/colors";
+import { yellow } from "colorette";
 import { ConfigParser } from "../lib/config";
 import { MissingTaskError, NoTaskInCwdError } from "../lib/errors";
 import { Logger } from "../lib/logger";
@@ -8,9 +8,9 @@ function parseTaskNumber(task: string) {
   if (task && !task.match(/^\d{1,2}(\/?(20)?\d{2})?$/)) {
     Logger.panic(
       "Invalid task number format.",
-      `Correct formats: ${Colors.yellow("1")}, ${Colors.yellow(
+      `Correct formats: ${yellow("1")}, ${yellow(
         "3/24"
-      )} or ${Colors.yellow("5/2024")}.`
+      )} or ${yellow("5/2024")}.`
     );
   }
 
@@ -24,7 +24,7 @@ function parseTaskNumber(task: string) {
     if (date.getMonth() !== 11) {
       Logger.panic(
         `Advent of Code ${year} hasn't started yet.`,
-        `It starts on ${Colors.yellow("1st")} December`
+        `It starts on ${yellow("1st")} December`
       );
     } else {
       if (day > date.getDate() && day <= 25) {
@@ -39,16 +39,14 @@ function parseTaskNumber(task: string) {
   if (day < 1 || day > 25) {
     Logger.panic(
       `${day} is an invalid day.`,
-      `Advent lasts from ${Colors.yellow("1st")} to ${Colors.yellow(
-        "25th"
-      )} December.`
+      `Advent lasts from ${yellow("1st")} to ${yellow("25th")} December.`
     );
   }
 
   if (year < 2015 || year > date.getFullYear()) {
     Logger.panic(
       `${year} is an invalid year.`,
-      `Advent of Code started in ${Colors.yellow("2015")}.`
+      `Advent of Code started in ${yellow("2015")}.`
     );
   }
 

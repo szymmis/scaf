@@ -1,8 +1,8 @@
-import { Colors } from "./colors";
+import { gray, green, red } from "colorette";
 
 export class Logger {
   static info(msg: string) {
-    console.log(`${Colors.gray("info: " + msg)}`);
+    console.log(`${gray("info: " + msg)}`);
   }
 
   static log(msg: string) {
@@ -10,14 +10,12 @@ export class Logger {
   }
 
   static success(msg: string) {
-    console.log(`${Colors.green(msg)}`);
+    console.log(`${green(msg)}`);
   }
 
   static panic(msg: string, hint?: string): never {
     console.log(
-      `${Colors.paint(Colors.Red, "err: " + msg)}\n${
-        hint ? `${Colors.paint(Colors.Gray, "Hint:")} ${hint}` : ""
-      }`
+      `${red("err: " + msg)}\n${hint ? `${gray("Hint:")} ${hint}` : ""}`
     );
     process.exit(1);
   }

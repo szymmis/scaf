@@ -9,8 +9,8 @@ import test from "./commands/test";
 import login from "./commands/login";
 import { MissingTaskError, NoTaskInCwdError } from "../lib/errors";
 import { Logger } from "../lib/logger";
-import { Colors } from "../lib/colors";
 import open from "./commands/open";
+import { yellow } from "colorette";
 
 program
   .command("login")
@@ -78,18 +78,18 @@ function handleError(e: unknown) {
   if (e instanceof MissingTaskError) {
     Logger.panic(
       `Task ${e.day}/${e.year} not found in .scafconfig`,
-      `Use ${Colors.yellow(
+      `Use ${yellow(
         "scaf init"
-      )} to set it up or if the task exist, edit ${Colors.yellow(
+      )} to set it up or if the task exist, edit ${yellow(
         ".scafconfig"
       )} to link it.`
     );
   } else if (e instanceof NoTaskInCwdError) {
     Logger.panic(
       "Current working directory is not a scaf task",
-      `Make sure you are in the ${Colors.yellow(
+      `Make sure you are in the ${yellow(
         "correct path"
-      )} or specify ${Colors.yellow("task number")}.`
+      )} or specify ${yellow("task number")}.`
     );
   } else {
     throw e;

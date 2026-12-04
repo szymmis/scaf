@@ -8,7 +8,7 @@ import { Task } from "../../lib/task";
 import path from "path";
 import { Logger } from "../../lib/logger";
 import { TaskAlreadyExistsError } from "../../lib/errors";
-import { Colors } from "../../lib/colors";
+import { yellow } from "colorette";
 
 export default async function init(
   t: {
@@ -26,7 +26,7 @@ export default async function init(
       "No template language specified",
       `This is the first task in ${
         t.year
-      }, so the language cannot be infered. Use ${Colors.yellow(
+      }, so the language cannot be infered. Use ${yellow(
         "-l, --lang <template>"
       )} option to specify a template language.`
     );

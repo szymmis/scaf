@@ -1,4 +1,4 @@
-import { Colors } from "./colors";
+import { yellow } from "colorette";
 import { Logger } from "./logger";
 import { TokenManager } from "./token";
 
@@ -10,11 +10,7 @@ export class Api {
     if (!key) {
       Logger.panic(
         "Unable to read the token.",
-        `Use ${Colors.paint(
-          Colors.Yellow,
-          "scaf login"
-        )} to authorize or setup ${Colors.paint(
-          Colors.Yellow,
+        `Use ${yellow("scaf login")} to authorize or setup ${yellow(
           TokenManager.TOKEN_ENV
         )} env variable.`
       );
@@ -56,7 +52,10 @@ export class Api {
 }
 
 export class HttpError extends Error {
-  constructor(message: string, public status: number) {
+  constructor(
+    message: string,
+    public status: number
+  ) {
     super(message);
   }
 }
