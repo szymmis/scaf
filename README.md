@@ -60,6 +60,12 @@ npm run dev
 
 The CLI rebuilds as you edit, so the next time you run `scaf` it uses your latest changes.
 
+For a one-time build and link, run:
+
+```bash
+npm run build && npm link
+```
+
 ## 🚚 Releasing
 
 To bump the version, run the `bump-version` script with `major`, `minor`, or `patch` as an argument.
