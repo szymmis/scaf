@@ -12,7 +12,7 @@ public class Main {
     //**scaf**| return -1;
     //**scaf**|}
 
-    public static void main() {
+    public static void main(String[] args) {
         File input = new File("input.txt");
         ArrayList<String> lines = new ArrayList<>();
 
